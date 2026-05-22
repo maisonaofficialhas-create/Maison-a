@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maison A Perfumes</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0d0b09;
+    color:#f5f1ea;
+    font-family:'Montserrat',sans-serif;
+    overflow-x:hidden;
+}
+
+h1,h2,h3{
+    font-family:'Cormorant Garamond',serif;
+    letter-spacing:2px;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+section{
+    padding:100px 8%;
+}
+
+.navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    padding:25px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    z-index:1000;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(8px);
+}
+
+.logo{
+    font-size:2rem;
+    font-family:'Cormorant Garamond',serif;
+    color:#e5c38a;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    font-size:0.9rem;
+    letter-spacing:2px;
+}
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.75)),
+    url('https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1600');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:url('https://media.giphy.com/media/3o7TKtnuHOHHUjR38Y/giphy.gif');
+    opacity:0.08;
+    mix-blend-mode:screen;
+}
+
+.hero-content{
+    position:relative;
+    z-index:2;
+    max-width:800px;
+}
+
+.hero h1{
+    font-size:6rem;
+    color:#e8c58b;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.1rem;
+    letter-spacing:4px;
+    margin-bottom:40px;
+}
+
+.btn{
+    padding:15px 40px;
+    border:1px solid #cfa76a;
+    color:#f5f1ea;
+    transition:0.4s;
+    letter-spacing:2px;
+}
+
+.btn:hover{
+    background:#cfa76a;
+    color:#111;
+}
+
+.story{
+    background:#15120f;
+    text-align:center;
+}
+
+.story h2{
+    font-size:4rem;
+    color:#e5c38a;
+    margin-bottom:30px;
+}
+
+.story p{
+    max-width:800px;
+    margin:auto;
+    line-height:1.9;
+    color:#d7d0c8;
+}
+
+.collection-title{
+    text-align:center;
+    margin-bottom:80px;
+}
+
+.collection-title h2{
+    font-size:4rem;
+    color:#e5c38a;
+}
+
+.fragrances{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:40px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+    min-height:700px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    transition:transform 0.5s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card-img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    transition:transform 0.6s ease;
+}
+
+.card:hover .card-img{
+    transform:scale(1.05);
+}
+
+.card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.4) 55%, transparent 100%);
+    z-index:1;
+}
+
+.season-badge{
+    position:absolute;
+    top:28px;
+    right:28px;
+    z-index:3;
+    font-size:0.7rem;
+    letter-spacing:3px;
+    padding:7px 16px;
+    border:1px solid rgba(255,255,255,0.35);
+    border-radius:30px;
+    backdrop-filter:blur(6px);
+    background:rgba(0,0,0,0.25);
+    color:#f5f1ea;
+}
+
+.card-content{
+    position:relative;
+    z-index:2;
+    padding:40px;
+}
+
+.card h3{
+    font-size:3rem;
+    margin-bottom:15px;
+}
+
+.card p{
+    margin-bottom:15px;
+    line-height:1.7;
+}
+
+.notes{
+    color:#d8b178;
+    font-size:0.9rem;
+    letter-spacing:2px;
+}
+
+.craftsmanship{
+    background:#111;
+    text-align:center;
+}
+
+.craftsmanship h2{
+    font-size:4rem;
+    color:#e5c38a;
+    margin-bottom:30px;
+}
+
+.craftsmanship p{
+    max-width:850px;
+    margin:auto;
+    line-height:1.9;
+    color:#d7d0c8;
+}
+
+.newsletter{
+    text-align:center;
+    background:#0f0d0b;
+}
+
+.newsletter h2{
+    font-size:4rem;
+    color:#e5c38a;
+    margin-bottom:20px;
+}
+
+.newsletter p{
+    margin-bottom:30px;
+    color:#d7d0c8;
+}
+
+.newsletter input{
+    padding:15px;
+    width:300px;
+    border:none;
+    outline:none;
+    background:#1e1b18;
+    color:white;
+}
+
+.newsletter button{
+    padding:15px 30px;
+    border:none;
+    background:#cfa76a;
+    color:#111;
+    cursor:pointer;
+}
+
+.footer{
+    padding:50px 8%;
+    background:black;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:20px;
+    color:#b8aa96;
+}
+
+.footer h3{
+    color:#e5c38a;
+    margin-bottom:10px;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:4rem;
+}
+
+.nav-links{
+    gap:15px;
+    font-size:0.7rem;
+}
+
+section{
+    padding:80px 6%;
+}
+
+.card{
+    min-height:550px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">Maison A</div>
+
+    <div class="nav-links">
+        <a href="#story">Story</a>
+        <a href="#collection">Collection</a>
+        <a href="#craft">Craft</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+        <h1>Maison A</h1>
+        <p>TIMELESSNESS IS OUR SIGNATURE</p>
+
+        <a href="#collection" class="btn">
+            EXPLORE COLLECTION
+        </a>
+    </div>
+
+</section>
+
+<section class="story" id="story">
+
+    <h2>Brand Story</h2>
+
+    <p>
+        Maison A crafts perfumes designed to outlast trends and become memories.
+        Inspired by timeless luxury, every fragrance blends emotion, atmosphere,
+        and craftsmanship into a scent experience made for every season.
+    </p>
+
+</section>
+
+<section id="collection">
+
+    <div class="collection-title">
+        <h2>The Collection</h2>
+    </div>
+
+    <div class="fragrances">
+
+        <!-- OUDI — Winter -->
+        <div class="card">
+            <img class="card-img"
+                 src="https://images.unsplash.com/photo-1547754980-3df97fed72a8?q=80&w=1200"
+                 alt="Winter forest night — OUDI">
+            <span class="season-badge">WINTER</span>
+            <div class="card-content">
+                <h3>OUDI</h3>
+                <p>Dark, woody, warm, timeless.</p>
+                <div class="notes">OUD • AMBER • SMOKED WOODS • VANILLA</div>
+            </div>
+        </div>
+
+        <!-- SOLÉA — Summer -->
+        <div class="card">
+            <img class="card-img"
+                 src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200"
+                 alt="Mediterranean coast summer — SOLÉA">
+            <span class="season-badge">SUMMER</span>
+            <div class="card-content">
+                <h3>SOLÉA</h3>
+                <p>Fresh Mediterranean luxury for summer.</p>
+                <div class="notes">BERGAMOT • NEROLI • WHITE MUSK • CITRUS BLOSSOM</div>
+            </div>
+        </div>
+
+        <!-- VELORÉ — Autumn -->
+        <div class="card">
+            <img class="card-img"
+                 src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?q=80&w=1200"
+                 alt="Autumn forest warm tones — VELORÉ">
+            <span class="season-badge">AUTUMN</span>
+            <div class="card-content">
+                <h3>VELORÉ</h3>
+                <p>Warm spicy elegance for autumn evenings.</p>
+                <div class="notes">CINNAMON • SANDALWOOD • TONKA BEAN • LEATHER</div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="craftsmanship" id="craft">
+
+    <h2>Craftsmanship</h2>
+
+    <p>
+        Every Maison A fragrance is built with depth, balance, and elegance.
+        From rich oud woods to luminous citrus blossoms, each perfume is created
+        to evolve beautifully on the skin and leave a memorable signature.
+    </p>
+
+</section>
+
+<section class="newsletter">
+
+    <h2>Launching Soon</h2>
+
+    <p>
+        Join the Maison A list for exclusive updates and early access.
+    </p>
+
+    <input type="email" placeholder="Your Email">
+
+    <button>Join</button>
+
+</section>
+
+<footer class="footer" id="contact">
+
+    <div>
+        <h3>Maison A</h3>
+        <p>Luxury niche perfumes.</p>
+    </div>
+
+    <div>
+        <h3>Contact</h3>
+        <p>maison.a.official.has@gmail.com</p>
+    </div>
+
+    <div>
+        <h3>Socials</h3>
+        <p>Instagram</p>
+        <p>TikTok</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
